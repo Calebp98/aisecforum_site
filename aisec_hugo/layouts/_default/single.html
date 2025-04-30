@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="event-back-link">
+  <a href="/" class="back-home">← Back to Home</a>
+</div>
+
+<div class="page-content">
+  <header class="hero">
+    <h1>{{ .Title }}</h1>
+    <div class="post-meta">
+      {{ if .Date }}
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+        {{ .Date.Format "January 2, 2006" }}
+      </time>
+      {{ end }}
+    </div>
+  </header>
+  
+  <div class="content-container">
+    {{ .Content }}
+  </div>
+</div>
+{{ end }}

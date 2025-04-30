@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="event-back-link">
+  <a href="/" class="back-home">← Back to Home</a>
+</div>
+
+<div class="page-content">
+  <header class="hero">
+    <h1>{{ .Title }}</h1>
+    <p>AI Security Forum Policy</p>
+  </header>
+  
+  <div class="content-container policy-content">
+    {{ .Content }}
+    
+    <div class="policy-footer">
+      <p>Last updated: {{ .Date.Format "January 2, 2006" }}</p>
+      <p>For questions about this policy, please contact <a href="mailto:info@aisecurityforum.org">info@aisecurityforum.org</a>.</p>
+    </div>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,8 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-us'
+title = 'AI Security Forum'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  description = "Accelerating secure AI development to avert catastrophes and fast-track breakthroughs."
+  author = "AI Security Forum"

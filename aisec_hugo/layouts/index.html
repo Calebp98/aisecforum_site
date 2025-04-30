@@ -1,0 +1,136 @@
+{{ define "main" }}
+  <!-- Splash Screen -->
+  <section class="splash-container">
+    <div class="splash-content">
+      <h1 class="splash-title">AI Security Forum</h1>
+      <div id="typing-text" class="typing-text"></div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Hero -->
+  <header class="hero">
+    <!-- Filter Pills -->
+    <div class="filters" id="filterBar">
+      <span class="filter active" data-filter="all">All</span>
+      <span class="filter" data-filter="upcoming-forums">Upcoming Forums</span>
+      <span class="filter" data-filter="upcoming-workshops">Upcoming Workshops</span>
+    </div>
+  </header>
+
+  <!-- Events Grid -->
+  <main class="grid" id="articleGrid">
+    {{ range $.Site.Data.events }}
+      <article class="card" data-category="{{ .category }}">
+        {{ if and .slug (ne .slug "") }}<a href="/events/{{ .slug }}/" class="card-wrapper">{{ end }}
+        <div style="position:relative;">
+          <img src="{{ .image }}" alt="{{ .title }}" />
+          <span class="card-label"{{ if .past }} data-status="past"{{ end }}>{{ if .past }}Past Event{{ else }}Upcoming{{ end }}</span>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">{{ .title }}</h3>
+          <p class="card-excerpt">{{ .description }}</p>
+          {{ if and .slug (ne .slug "") }}
+            <span class="card-link">View Details</span>
+          {{ end }}
+        </div>
+        {{ if and .slug (ne .slug "") }}</a>{{ end }}
+      </article>
+    {{ end }}
+  </main>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add washed-out effect to past event images
+    const pastEventLabels = document.querySelectorAll('.card-label[data-status="past"]');
+    pastEventLabels.forEach(label => {
+      const container = label.parentElement;
+      const image = container.querySelector('img');
+      if (image) {
+        image.classList.add('past-event-image');
+      }
+    });
+
+    // Typing animation
+    const typingTextElement = document.getElementById('typing-text');
+    const text = `We want to dramatically accelerate securing powerful AI models to avert catastrophes and fast-track scientific and economic breakthroughs.
+
+We are bringing together experts in AI development, cybersecurity, and policy, to address this critical challenge.
+
+If you would like to register for a future event, please register your interest here.`;
+    
+    const cursor = document.createElement('span');
+    cursor.classList.add('cursor');
+    typingTextElement.appendChild(cursor);
+    
+    let i = 0;
+    const typingSpeed = 1; // milliseconds per character for faster typing
+    
+    function typeNextCharacter() {
+      if (i < text.length) {
+        if (text.charAt(i) === '\n') {
+          typingTextElement.insertBefore(document.createElement('br'), cursor);
+          if (text.charAt(i+1) === '\n') {
+            typingTextElement.insertBefore(document.createElement('br'), cursor);
+            i++; // Skip the second newline
+          }
+        } else {
+          const char = document.createTextNode(text.charAt(i));
+          typingTextElement.insertBefore(char, cursor);
+        }
+        i++;
+        setTimeout(typeNextCharacter, typingSpeed);
+      } else {
+        // Add register link when typing is complete
+        setTimeout(() => {
+          const registerLink = document.createElement('a');
+          registerLink.href = "#";
+          registerLink.className = "register-button";
+          registerLink.textContent = "Register Your Interest";
+          typingTextElement.appendChild(document.createElement('br'));
+          typingTextElement.appendChild(document.createElement('br'));
+          typingTextElement.appendChild(registerLink);
+        }, 500);
+      }
+    }
+    
+    // Start typing animation
+    setTimeout(typeNextCharacter, 500);
+    
+    // Filters for the event grid
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.card');
+
+    filters.forEach(f => {
+      f.addEventListener('click', () => {
+        document.querySelector('.filter.active').classList.remove('active');
+        f.classList.add('active');
+        const target = f.dataset.filter;
+        
+        cards.forEach(card => {
+          const isUpcoming = !card.querySelector('.card-label[data-status="past"]');
+          const category = card.dataset.category;
+          
+          let match = false;
+          if (target === 'all') {
+            match = true;
+          } else if (target === 'upcoming-forums') {
+            match = isUpcoming && category === 'forums';
+          } else if (target === 'upcoming-workshops') {
+            match = isUpcoming && category === 'workshops';
+          }
+          
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  });
+</script>
+{{ end }}

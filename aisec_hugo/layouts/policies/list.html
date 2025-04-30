@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="event-back-link">
+  <a href="/" class="back-home">← Back to Home</a>
+</div>
+
+<div class="page-content">
+  <header class="hero">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  
+  <div class="content-container">
+    <div class="policy-list">
+      {{ range .Pages }}
+      <div class="policy-item">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="policy-description">{{ if .Summary }}{{ .Summary }}{{ else }}View our {{ .Title }} for AI Security Forum activities and events.{{ end }}</p>
+        <a href="{{ .RelPermalink }}" class="policy-link">Read Policy</a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

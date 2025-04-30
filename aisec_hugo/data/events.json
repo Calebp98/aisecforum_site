@@ -1,0 +1,58 @@
+[
+  {
+    "title": "DC AI Security Forum '25",
+    "description": "A gathering of leading experts in AI safety and security, featuring keynotes, panels, and working groups.",
+    "image": "/images/ChatGPT Image Apr 24, 2025, 05_46_42 PM.png",
+    "category": "forums",
+    "past": false,
+    "slug": ""
+  },
+  {
+    "title": "TLV AI Security Forum '25",
+    "description": "Bringing together experts in AI development, cybersecurity, and policy to address critical security challenges.",
+    "image": "/images/ChatGPT Image Apr 24, 2025, 05_49_23 PM.png",
+    "category": "forums",
+    "past": false,
+    "slug": ""
+  },
+  {
+    "title": "Vegas AI Security Forum '25",
+    "description": "The second annual forum advancing foundational principles for secure AI development.",
+    "image": "/images/ChatGPT Image Apr 24, 2025, 05_50_43 PM.png",
+    "category": "forums",
+    "past": false,
+    "slug": ""
+  },
+  {
+    "title": "Paris AI Security Forum '25",
+    "description": "A gathering of leading experts in AI safety and security, featuring keynotes, panels, and working groups.",
+    "image": "/images/ChatGPT Image Apr 24, 2025, 05_46_42 PM.png",
+    "category": "forums",
+    "past": true,
+    "slug": "paris-ai-security-forum-25"
+  },
+  {
+    "title": "AI Security and GCRs Workshop",
+    "description": "Bringing together experts in AI development, cybersecurity, and policy to address critical security challenges.",
+    "image": "/images/ChatGPT Image Apr 24, 2025, 05_49_23 PM.png",
+    "category": "workshops",
+    "past": true,
+    "slug": ""
+  },
+  {
+    "title": "AI Security Forum '24",
+    "description": "The second annual forum advancing foundational principles for secure AI development.",
+    "image": "/images/ChatGPT Image Apr 24, 2025, 05_50_43 PM.png",
+    "category": "forums",
+    "past": true,
+    "slug": ""
+  },
+  {
+    "title": "X-Infosec Forum '23",
+    "description": "The inaugural cross-disciplinary forum on information security and AI safety.",
+    "image": "/images/ChatGPT Image Apr 24, 2025, 05_54_46 PM.png",
+    "category": "forums",
+    "past": true,
+    "slug": ""
+  }
+]

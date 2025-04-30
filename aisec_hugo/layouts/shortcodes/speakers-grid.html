@@ -1,0 +1,11 @@
+<div class="speakers-grid">
+  {{ range .Page.Params.speakers }}
+    <div class="speaker-card">
+      <h3>{{ .name }}</h3>
+      <div class="speaker-role">{{ .role }}</div>
+      {{ if .previous }}
+        <div class="speaker-previous">{{ .previous }}</div>
+      {{ end }}
+    </div>
+  {{ end }}
+</div> 

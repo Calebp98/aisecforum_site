@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="event-back-link">
+  <a href="/" class="back-home">← Back to Home</a>
+</div>
+
+<div class="page-content">
+  <header class="event-hero" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('{{ .Params.image }}')">
+    <div class="event-hero-content">
+      <h1>{{ .Title }}</h1>
+      <div class="event-meta">
+        <div class="event-date-location">
+          <span>{{ .Params.event_date }}</span>
+          <span>{{ .Params.location }}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <div class="content-container event-content">
+    {{ .Content }}
+    
+    <div class="event-footer">
+      <a href="#" class="register-button">Register Your Interest</a>
+    </div>
+  </div>
+</div>
+{{ end }}

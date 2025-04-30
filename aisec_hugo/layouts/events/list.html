@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="page-content">
+  <header class="hero">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  
+  <div class="content-container">
+    <div class="events-grid">
+      {{ range .Pages }}
+      <article class="event-card">
+        <div class="event-card-image" style="background-image: url('{{ .Params.image }}')">
+          <div class="event-card-date">{{ .Params.event_date }}</div>
+        </div>
+        <div class="event-card-content">
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p class="event-card-location">{{ .Params.location }}</p>
+          <p class="event-card-excerpt">{{ .Summary | truncate 120 }}</p>
+          <a href="{{ .RelPermalink }}" class="event-card-link">View Details</a>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  {{ $styles := resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/main.css" . | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" />
+</head>
+<body>
+  {{ block "main" . }}{{ end }}
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">AI Security Forum</div>
+    <div class="footer-links">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="/policies/code-of-conduct/">Code of Conduct</a>
+      <a href="/policies/information-sharing/">Information Sharing</a>
+    </div>
+    <div class="footer-copyright">© {{ now.Format "2006" }} AI Security Forum. All rights reserved.</div>
+  </footer>
+
+  {{ block "scripts" . }}
+  {{ end }}
+</body>
+</html>
