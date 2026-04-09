@@ -281,6 +281,75 @@
     .btn-red::before { content: '$ '; opacity: 0.5; }
     .btn-red:hover { animation: none; background: var(--red-bright); }
 
+    /* GALLERY */
+    .gallery-outer {
+      height: 350vh;
+      position: relative;
+      border-bottom: 2px solid var(--ink);
+    }
+    .gallery-sticky {
+      position: sticky;
+      top: 52px;
+      height: calc(100vh - 52px);
+      background: #0b0d14;
+      overflow: hidden;
+    }
+    .gallery-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .gallery-ui {
+      position: absolute;
+      bottom: 32px; left: 40px; right: 40px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      z-index: 10;
+    }
+    .gallery-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    .gallery-caption {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #666;
+      letter-spacing: 0.05em;
+      text-align: center;
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      transition: opacity 0.3s;
+    }
+    .gallery-progress {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .gp-dot {
+      width: 6px; height: 6px;
+      border: 1px solid #444;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .gp-dot.active { background: var(--red); border-color: var(--red); }
+    .gallery-scroll-hint {
+      position: absolute;
+      top: 24px; left: 50%; transform: translateX(-50%);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #444;
+      z-index: 10;
+    }
+
     /* TICKER */
     .ticker {
       background: var(--ink);
@@ -522,6 +591,23 @@
   </div>
 </div>
 
+<!-- GALLERY -->
+<div class="gallery-outer" id="gallery-outer">
+  <div class="gallery-sticky" id="gallery-sticky">
+    <canvas class="gallery-canvas" id="gallery-canvas"></canvas>
+    <div class="gallery-scroll-hint">scroll to browse</div>
+    <div class="gallery-ui">
+      <div class="gallery-label"><span class="sl-r">/</span><span class="sl-b">/</span> Forum Photos</div>
+      <div class="gallery-caption" id="gallery-caption">DC AI Security Forum</div>
+      <div class="gallery-progress">
+        <div class="gp-dot active" id="dot-0"></div>
+        <div class="gp-dot" id="dot-1"></div>
+        <div class="gp-dot" id="dot-2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="ticker">
   <div class="ticker-inner">
     <span class="ticker-item"><span class="hi-r">◆</span> AI Security</span>
@@ -613,6 +699,148 @@
   <div class="fl"><span class="logo-r">~/</span>aisecurity.forum — A Hack Club Project</div>
   <div class="fr">dc26@aisecurity.forum &nbsp;|&nbsp; EIN 81-2908499</div>
 </footer>
+
+<script>
+(function () {
+  const PHOTOS = [
+    {
+      src: 'https://picsum.photos/seed/aisec1/1600/900',
+      caption: 'DC AI Security Forum — Opening Session'
+    },
+    {
+      src: 'https://picsum.photos/seed/aisec4/1600/900',
+      caption: 'Workshop: Offensive AI & Red-teaming'
+    },
+    {
+      src: 'https://picsum.photos/seed/aisec7/1600/900',
+      caption: 'Policy Roundtable — Conrad Washington, DC'
+    }
+  ];
+
+  const outer   = document.getElementById('gallery-outer');
+  const canvas  = document.getElementById('gallery-canvas');
+  const caption = document.getElementById('gallery-caption');
+  const dots    = [0, 1, 2].map(i => document.getElementById('dot-' + i));
+  const ctx     = canvas.getContext('2d');
+
+  // Progress bands: [showStart, transitionStart, transitionEnd, showEnd]
+  // Photo 0: show 0–0.20, transition out 0.20–0.40
+  // Photo 1: show 0.40–0.60, transition out 0.60–0.80
+  // Photo 2: show 0.80–1.00
+  const BANDS = [
+    { photo: 0, show: [0, 0.20],      transition: [0.20, 0.40], next: 1 },
+    { photo: 1, show: [0.40, 0.60],   transition: [0.60, 0.80], next: 2 },
+    { photo: 2, show: [0.80, 1.00],   transition: null,          next: null }
+  ];
+
+  // Preload images
+  const imgs = PHOTOS.map(p => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = p.src;
+    return img;
+  });
+
+  // Resize canvas to match its display size
+  function resizeCanvas() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+
+  // Draw an image pixelated at a given blockSize (1 = crisp, 32 = very blocky)
+  function drawPixelated(img, blockSize) {
+    if (!img.complete || !img.naturalWidth) return;
+    const w = canvas.width, h = canvas.height;
+    const sw = Math.max(1, Math.round(w / blockSize));
+    const sh = Math.max(1, Math.round(h / blockSize));
+
+    // Offscreen small render
+    const off = document.createElement('canvas');
+    off.width = sw; off.height = sh;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, sw, sh);
+
+    // Scale back up with no smoothing
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(off, 0, 0, sw, sh, 0, 0, w, h);
+  }
+
+  function setActiveDot(index) {
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+
+  function render() {
+    resizeCanvas();
+    const rect      = outer.getBoundingClientRect();
+    const outerH    = outer.offsetHeight;
+    const vpH       = window.innerHeight;
+    const scrollable = outerH - vpH;
+    // How far we've scrolled into the outer div
+    const scrolled  = Math.max(0, -rect.top);
+    const progress  = Math.min(1, scrolled / scrollable);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Find which band we're in
+    let activeBand = BANDS[BANDS.length - 1];
+    for (const band of BANDS) {
+      if (progress <= (band.transition ? band.transition[1] : band.show[1])) {
+        activeBand = band;
+        break;
+      }
+    }
+
+    const band = activeBand;
+    const inTransition = band.transition &&
+      progress >= band.transition[0] &&
+      progress <= band.transition[1];
+
+    if (!inTransition) {
+      // Show current photo fully crisp
+      drawPixelated(imgs[band.photo], 1);
+      setActiveDot(band.photo);
+      caption.textContent = PHOTOS[band.photo].caption;
+    } else {
+      // t: 0→1 through transition window
+      const t = (progress - band.transition[0]) /
+                (band.transition[1] - band.transition[0]);
+
+      // Outgoing: pixelate out (blockSize 1→32)
+      const outBlock = Math.max(1, Math.round(1 + t * 31));
+      drawPixelated(imgs[band.photo], outBlock);
+
+      // Incoming: pixelate in (blockSize 32→1) drawn on top with alpha
+      ctx.save();
+      ctx.globalAlpha = t;
+      const inBlock = Math.max(1, Math.round(32 - t * 31));
+      drawPixelated(imgs[band.next], inBlock);
+      ctx.restore();
+
+      // Update dot at midpoint
+      setActiveDot(t < 0.5 ? band.photo : band.next);
+      caption.style.opacity = Math.abs(t - 0.5) < 0.25 ? (1 - Math.abs(t - 0.5) * 4) : 1;
+      caption.textContent = t < 0.5
+        ? PHOTOS[band.photo].caption
+        : PHOTOS[band.next].caption;
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // Wait for at least the first image to be ready
+  let started = false;
+  function tryStart() {
+    if (started) return;
+    started = true;
+    render();
+  }
+
+  imgs[0].onload = tryStart;
+  if (imgs[0].complete) tryStart();
+
+  window.addEventListener('resize', resizeCanvas);
+})();
+</script>
 
 </body>
 </html>
