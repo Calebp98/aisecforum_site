@@ -291,7 +291,6 @@
     .gallery-sticky {
       position: sticky;
       top: 52px;
-      height: calc(100vh - 52px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -321,13 +320,13 @@
       color: #aaa;
     }
     .gallery-frame {
-      width: 100%;
-      flex: 1;
+      /* 16:9, but never taller than 70vh — shrink width to match */
+      aspect-ratio: 16 / 9;
+      width: min(100%, calc(70vh * 16 / 9));
       position: relative;
       border: 2px solid var(--ink);
       overflow: hidden;
       background: #0b0d14;
-      min-height: 0;
     }
     .gallery-canvas {
       position: absolute;
@@ -366,17 +365,17 @@
         padding: 0;
         background: #0b0d14;
         gap: 0;
+        top: 0;
+        height: 100svh;
       }
       .gallery-header, .gallery-footer { display: none; }
       .gallery-frame {
         border: none;
         width: 100%;
-        flex: 1;
+        aspect-ratio: unset;
+        height: 100%;
       }
-      /* mobile UI shown inside the frame */
-      .gallery-frame-ui {
-        display: flex;
-      }
+      .gallery-frame-ui { display: flex; }
     }
     .gallery-frame-ui {
       display: none; /* only shown on mobile */
