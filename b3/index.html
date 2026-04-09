@@ -795,7 +795,6 @@
   // Preload images
   const imgs = PHOTOS.map(p => {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
     img.src = p.src;
     return img;
   });
