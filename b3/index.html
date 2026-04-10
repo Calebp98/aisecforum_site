@@ -398,12 +398,15 @@
       .terminal-meta { padding: 16px 20px; }
 
       /* GALLERY — full screen */
+      .gallery-outer {
+        height: 220vh; /* less scrolling on mobile */
+      }
       .gallery-sticky {
         padding: 0;
         background: #0b0d14;
         gap: 0;
-        top: 0;
-        height: 100svh;
+        top: 52px; /* below the fixed nav */
+        height: calc(100svh - 52px);
       }
       .gallery-header, .gallery-footer { display: none; }
       .gallery-frame {
@@ -413,6 +416,11 @@
         height: 100%;
       }
       .gallery-frame-ui { display: flex; }
+
+      /* Terminal meta — stack to 1 col */
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
 
       /* SECTIONS */
       .section-two-col {
@@ -904,22 +912,44 @@
     canvas.height = frame.offsetHeight;
   }
 
+  // Compute cover-crop source rect so the image fills canvas without stretching
+  function coverRect(img, w, h) {
+    const ia = img.naturalWidth / img.naturalHeight;
+    const ca = w / h;
+    let sx, sy, sw, sh;
+    if (ia > ca) {
+      // image wider than canvas — fit height, crop sides
+      sh = img.naturalHeight;
+      sw = sh * ca;
+      sx = (img.naturalWidth - sw) / 2;
+      sy = 0;
+    } else {
+      // image taller than canvas — fit width, crop top/bottom
+      sw = img.naturalWidth;
+      sh = sw / ca;
+      sx = 0;
+      sy = (img.naturalHeight - sh) / 2;
+    }
+    return { sx, sy, sw, sh };
+  }
+
   // Draw an image pixelated at a given blockSize (1 = crisp, 32 = very blocky)
   function drawPixelated(img, blockSize) {
     if (!img.complete || !img.naturalWidth) return;
     const w = canvas.width, h = canvas.height;
-    const sw = Math.max(1, Math.round(w / blockSize));
-    const sh = Math.max(1, Math.round(h / blockSize));
+    const { sx, sy, sw, sh } = coverRect(img, w, h);
+    const bw = Math.max(1, Math.round(w / blockSize));
+    const bh = Math.max(1, Math.round(h / blockSize));
 
-    // Offscreen small render
+    // Offscreen small render (using cover crop)
     const off = document.createElement('canvas');
-    off.width = sw; off.height = sh;
+    off.width = bw; off.height = bh;
     const octx = off.getContext('2d');
-    octx.drawImage(img, 0, 0, sw, sh);
+    octx.drawImage(img, sx, sy, sw, sh, 0, 0, bw, bh);
 
     // Scale back up with no smoothing
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(off, 0, 0, sw, sh, 0, 0, w, h);
+    ctx.drawImage(off, 0, 0, bw, bh, 0, 0, w, h);
   }
 
   function setActiveDot(index) {
