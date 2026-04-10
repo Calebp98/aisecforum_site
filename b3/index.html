@@ -24,6 +24,11 @@
       --mono: 'Space Mono', monospace;
     }
 
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     body {
       font-family: var(--sans);
       background: var(--bg);
@@ -394,7 +399,8 @@
         padding: 20px 20px;
         justify-content: flex-start;
       }
-      .term-line { font-size: 11px; line-height: 1.7; }
+      .term-line { font-size: 11px; line-height: 1.7; overflow-x: hidden; }
+      .terminal-body { overflow-x: hidden; }
       .terminal-meta { padding: 16px 20px; }
 
       /* GALLERY — full screen */
