@@ -553,6 +553,9 @@
     footer .fl .logo-b { color: var(--blue-bright); }
     footer .fr { font-family: var(--mono); font-size: 11px; color: #777; }
 
+    /* Mobile stacked gallery (hidden on desktop) */
+    .gallery-mobile { display: none; }
+
     /* ======== MOBILE ======== */
     @media (max-width: 768px) {
 
@@ -593,23 +596,23 @@
       /* Terminal meta — 1 col */
       .meta-grid { grid-template-columns: 1fr; }
 
-      /* GALLERY — full screen */
-      .gallery-outer { height: 220vh; }
-      .gallery-sticky {
-        padding: 0;
-        background: #0b0d14;
-        gap: 0;
-        top: 52px;
-        height: calc(100svh - 52px);
+      /* GALLERY — hide scroll-driven, show stacked */
+      .gallery-outer { display: none; }
+      .gallery-mobile {
+        display: block;
       }
-      .gallery-header, .gallery-footer { display: none; }
-      .gallery-frame {
-        border: none;
+      .gallery-mobile-item {
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-bottom: 1px solid var(--ink);
+      }
+      .gallery-mobile-item:last-child { border-bottom: none; }
+      .gallery-mobile-item img {
         width: 100%;
-        aspect-ratio: unset;
         height: 100%;
+        object-fit: cover;
+        display: block;
       }
-      .gallery-frame-ui { display: flex; }
 
       /* SECTIONS — stack */
       .section-two-col { grid-template-columns: 1fr; }
@@ -712,6 +715,19 @@
       </div>
       <a href="#" class="btn-red">apply_to_attend()</a>
     </div>
+  </div>
+</div>
+
+<!-- Mobile stacked gallery -->
+<div class="gallery-mobile">
+  <div class="gallery-mobile-item">
+    <img src="../pics/forum-photo-1.jpg" alt="DC AI Security Forum — Reception">
+  </div>
+  <div class="gallery-mobile-item">
+    <img src="../pics/forum-photo-2.jpg" alt="DC AI Security Forum — Sessions">
+  </div>
+  <div class="gallery-mobile-item">
+    <img src="../pics/forum-photo-3.jpg" alt="DC AI Security Forum — Attendees">
   </div>
 </div>
 
