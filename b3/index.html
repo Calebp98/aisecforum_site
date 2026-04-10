@@ -934,6 +934,7 @@
   function drawPixelated(img, blockSize) {
     if (!img.complete || !img.naturalWidth) return;
     const w = canvas.width, h = canvas.height;
+    if (!w || !h) return; // canvas not yet sized (e.g. hidden element)
     const { sx, sy, sw, sh } = coverRect(img, w, h);
     const bw = Math.max(1, Math.round(w / blockSize));
     const bh = Math.max(1, Math.round(h / blockSize));
@@ -956,6 +957,11 @@
 
   function render() {
     resizeCanvas();
+    // If canvas is hidden/collapsed, keep loop alive but skip drawing
+    if (!canvas.width || !canvas.height) {
+      requestAnimationFrame(render);
+      return;
+    }
     const rect      = outer.getBoundingClientRect();
     const outerH    = outer.offsetHeight;
     const vpH       = window.innerHeight;
