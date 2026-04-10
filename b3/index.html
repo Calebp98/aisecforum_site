@@ -229,7 +229,7 @@
       z-index: 3;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       overflow: hidden;
     }
     /* Rolling CRT scan beam */
@@ -750,7 +750,7 @@
       <div class="term-line"><span class="output dim">NSA · CISA · Anthropic · Google · Palisade</span></div>
       <div class="term-line"><span class="output dim">RAND · OpenAI · Wiz · DoD · CrowdStrike</span></div>
       <div class="term-spacer"></div>
-      <div class="term-line"><span class="prompt-sym">$</span><span class="term-cursor"></span></div>
+      <div class="term-line" id="term-prompt-line"><span class="prompt-sym">$</span><span id="term-typewriter"></span><span class="term-cursor"></span></div>
     </div>
     <div class="terminal-meta">
       <div class="meta-grid">
@@ -1075,6 +1075,55 @@
   if (imgs[0].complete) tryStart();
 
   window.addEventListener('resize', resizeCanvas);
+})();
+
+// ── Terminal typewriter (bottom prompt only) ─────────────────────────────────
+(function () {
+  const tw = document.getElementById('term-typewriter');
+  if (!tw) return;
+
+  const COMMANDS = [
+    './apply --role "ai-policy analyst"',
+    './apply --role "red team engineer"',
+    './apply --role "national security advisor"',
+    './apply --role "ML security researcher"',
+    './apply --role "CISO"',
+    './apply --role "intelligence officer"',
+    './apply --role "AI safety engineer"',
+    './apply --role "DoD acquisitions lead"',
+  ];
+
+  function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function typeText(text) {
+    for (const ch of text) {
+      tw.textContent += ch;
+      await sleep(10 + Math.random() * 8);
+    }
+  }
+
+  async function eraseText() {
+    while (tw.textContent.length > 0) {
+      tw.textContent = tw.textContent.slice(0, -1);
+      await sleep(5 + Math.random() * 4);
+    }
+  }
+
+  async function run() {
+    await sleep(1200);
+    let i = 0;
+    while (true) {
+      await typeText(COMMANDS[i % COMMANDS.length]);
+      await sleep(2200);
+      await eraseText();
+      await sleep(400);
+      i++;
+    }
+  }
+
+  run();
 })();
 </script>
 
