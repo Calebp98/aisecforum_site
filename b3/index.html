@@ -487,6 +487,27 @@
       max-width: 580px;
     }
 
+    /* TOPICS HEADER */
+    .topics-header {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 32px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topics-label { color: var(--blue-mid); }
+    .who-item--goal {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .who-item--goal::before { color: var(--blue-mid); }
+
     /* WHO */
     .who-grid {
       display: grid;
@@ -880,8 +901,19 @@
     <div class="s-num">01</div>
   </div>
   <div class="section-main">
-    <h2 class="big">Not a conference.<br>A working meeting.</h2>
-    <p class="body">A high-level forum for leaders in policy, national security, research, and engineering working to secure AI systems. We focus on coordination and depth — not talks for a passive audience.</p>
+    <h2 class="big">150 participants.<br>Three workshops.<br>One day.</h2>
+    <p class="body">Last year, we convened ~150 participants from leading AI companies (Anthropic, DeepMind, Meta, OpenAI, NVIDIA), key U.S. government agencies (DHS, Commerce, State), and research institutions. Speakers included Members of Congress, senior agency officials, and experts from industry and academia. The 2025 program featured main-stage discussions and three workshops on securing model weights, protecting AI hardware and compute infrastructure, and strengthening public–private partnerships.</p>
+    <div class="topics-header">
+      <span class="sl-r">/</span><span class="sl-b">/</span> <span class="topics-label">DC '26 focus areas</span>
+    </div>
+    <div class="who-grid">
+      <div class="who-item" data-n="→">Securing hardware and compute</div>
+      <div class="who-item" data-n="→">Safeguarding model weights and IP</div>
+      <div class="who-item" data-n="→">Strengthening cyber capabilities with AI</div>
+      <div class="who-item" data-n="→">Improving threat intelligence sharing</div>
+      <div class="who-item" data-n="→">Advancing public–private collaboration</div>
+      <div class="who-item who-item--goal" data-n="⌾">Identify practical, implementable policies that enhance resilience while balancing innovation and risk.</div>
+    </div>
   </div>
 </div>
 
@@ -891,14 +923,16 @@
     <div class="s-num">02</div>
   </div>
   <div class="section-main">
-    <h2 class="big">Practitioners and policymakers</h2>
-    <div class="who-grid">
-      <div class="who-item" data-n="01">AI Security Researchers</div>
-      <div class="who-item" data-n="02">National Security Officials</div>
-      <div class="who-item" data-n="03">Policy Leads</div>
-      <div class="who-item" data-n="04">Offensive Security Experts</div>
-      <div class="who-item" data-n="05">Government Agencies</div>
-      <div class="who-item" data-n="06">Think Tanks &amp; NGOs</div>
+    <h2 class="big">Security engineers, policymakers, and national security professionals</h2>
+    <p class="body" style="margin-bottom: 20px;">The forum is designed for participants actively engaged in securing AI systems and infrastructure. Past attendees have included Members of Congress, congressional and senior agency staff, and experts from industry and academia.</p>
+    <p class="body">We are particularly interested in individuals working in:</p>
+    <div class="who-grid" style="margin-top: 16px;">
+      <div class="who-item" data-n="→">Cybersecurity</div>
+      <div class="who-item" data-n="→">Critical infrastructure protection</div>
+      <div class="who-item" data-n="→">National security &amp; defense</div>
+      <div class="who-item" data-n="→">Diplomacy &amp; emerging tech policy</div>
+      <div class="who-item" data-n="→">Advanced AI risks</div>
+      <div class="who-item" data-n="→">Biosecurity &amp; nuclear security</div>
     </div>
   </div>
 </div>
