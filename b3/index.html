@@ -444,154 +444,167 @@
     .ticker-item .hi-r { color: var(--red); }
     .ticker-item .hi-b { color: var(--blue-bright); }
 
-    /* SECTIONS */
-    .section-two-col {
-      display: grid;
-      grid-template-columns: 240px 1fr;
+    /* TABBED INFO SECTION */
+    .info-section { border-bottom: 2px solid var(--ink); }
+
+    .tab-nav {
       border-bottom: 2px solid var(--ink);
-    }
-    .section-sidebar {
-      padding: 56px 40px;
-      border-right: 2px solid var(--ink);
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 0 80px;
     }
-    .section-sidebar .s-label {
+    .tab-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 22px 0;
+      margin-right: 48px;
+      border: none;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s;
+    }
+    .tab-btn:last-child { margin-right: 0; }
+    .tab-btn.active { color: var(--ink); }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .tab-panel { display: none; padding: 72px 80px; }
+    .tab-panel.active { display: block; }
+
+    /* stat row inside About tab */
+    .stat-row {
+      display: flex;
+      gap: 64px;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
       font-family: var(--mono);
       font-size: 10px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--blue-mid);
+      color: var(--muted);
+      margin-top: 10px;
     }
-    .section-sidebar .s-num {
-      font-family: var(--mono);
-      font-size: 72px;
-      font-weight: 700;
-      color: var(--surface);
-      line-height: 1;
-    }
-    .section-main { padding: 56px 64px; }
 
-    h2.big {
-      font-size: clamp(26px, 3vw, 40px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
     p.body {
       font-size: 16px;
       color: var(--muted);
-      line-height: 1.8;
+      line-height: 1.85;
+      max-width: 640px;
+    }
+    p.body + p.body { margin-top: 16px; }
+
+    /* focus accordion */
+    .focus-list { margin-top: 0; }
+    .focus-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .focus-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+    .focus-header:hover { color: var(--blue-bright); }
+    .focus-toggle {
+      font-family: var(--mono);
+      font-size: 22px;
+      color: var(--muted);
+      transition: transform 0.2s, color 0.15s;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .focus-item.open .focus-toggle { transform: rotate(45deg); color: var(--ink); }
+    .focus-body {
+      display: none;
+      padding: 0 48px 24px 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
       max-width: 580px;
     }
+    .focus-item.open .focus-body { display: block; }
 
-    /* TOPICS HEADER */
-    .topics-header {
+    /* field tags in Who tab */
+    .field-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .field-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .field-tag:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+
+    /* ORG MARQUEE */
+    .org-marquee-section {
+      padding: 56px 0;
+      border-bottom: 2px solid var(--ink);
+      overflow: hidden;
+    }
+    .marquee-label {
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      margin: 32px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .topics-label { color: var(--blue-mid); }
-    .who-item--goal {
-      grid-column: 1 / -1;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--muted);
-      font-style: italic;
-    }
-    .who-item--goal::before { color: var(--blue-mid); }
-
-    /* WHO */
-    .who-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 2px solid var(--ink);
-      margin-top: 28px;
-    }
-    .who-item {
-      padding: 24px 28px;
-      border-right: 1px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-      font-size: 15px;
-      font-weight: 500;
-    }
-    .who-item::before {
-      content: attr(data-n);
-      font-family: var(--mono);
-      font-size: 9px;
       color: var(--blue-mid);
-      display: block;
-      margin-bottom: 5px;
+      padding: 0 80px;
+      margin-bottom: 32px;
     }
-
-    /* ORGS */
-    .org-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      border: 2px solid var(--ink);
-      margin-top: 28px;
+    .marquee-label .sl-r, .marquee-label .sl-b { font-family: var(--mono); }
+    .marquee-row {
+      overflow: hidden;
+      white-space: nowrap;
+      margin-bottom: 12px;
     }
-    .org-cell {
-      position: relative;
-      border-right: 1px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .marquee-row:last-child { margin-bottom: 0; }
+    @keyframes marquee-fwd { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee-fwd 28s linear infinite;
+    }
+    .marquee-row.rev .marquee-inner { animation-name: marquee-rev; }
+    .marquee-name {
       font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-      cursor: pointer;
-    }
-    .org-cell:hover { background: var(--blue); color: #fff; }
-    .org-cell .org-logo {
-      height: 26px;
-      width: auto;
-      max-width: 88px;
-      object-fit: contain;
-      display: block;
-      filter: grayscale(100%) opacity(0.4);
-      transition: opacity 0.2s ease;
-    }
-    .org-cell .org-name {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: 0.06em;
-      transition: opacity 0.2s ease;
-      pointer-events: none;
-    }
-    .org-cell .org-favicon {
-      height: 32px;
-      width: 32px;
-      max-width: 32px;
-    }
-    .org-cell:hover .org-logo { opacity: 0; }
-    .org-cell:hover .org-name { opacity: 1; }
-    .org-more {
       color: var(--muted);
-      font-style: italic;
-      letter-spacing: 0.02em;
-      cursor: default;
+      padding: 0 28px;
+      transition: color 0.15s;
     }
-    .org-more:hover { background: none; }
+    .marquee-sep { color: var(--border); }
 
     /* CTA */
     .cta-section {
@@ -721,27 +734,16 @@
         display: block;
       }
 
-      /* SECTIONS — stack */
-      .section-two-col { grid-template-columns: 1fr; }
-      .section-sidebar {
-        padding: 24px 24px 12px;
-        border-right: none;
-        border-bottom: 1px solid var(--ink);
-        flex-direction: row;
-        align-items: center;
-        gap: 16px;
-      }
-      .section-sidebar .s-num { font-size: 40px; }
-      .section-main { padding: 28px 24px; }
+      /* TABS — compact on mobile */
+      .tab-nav { padding: 0 24px; gap: 0; }
+      .tab-btn { margin-right: 28px; font-size: 10px; padding: 18px 0; }
+      .tab-panel { padding: 32px 24px; }
+      .stat-row { gap: 32px; }
+      .stat-num { font-size: 40px; }
+      .focus-header { font-size: 15px; }
 
-      /* WHO grid — 1 col */
-      .who-grid { grid-template-columns: 1fr; }
-      .who-item { border-right: none; padding: 16px 20px; }
-
-      /* ORG grid — 3 cols */
-      .org-grid { grid-template-columns: repeat(3, 1fr); }
-      .org-cell { height: 56px; font-size: 10px; }
-      .org-cell .org-logo { height: 20px; max-width: 70px; }
+      /* ORG MARQUEE */
+      .marquee-label { padding: 0 24px; }
 
       /* CTA — stack */
       .cta-section { grid-template-columns: 1fr; }
@@ -793,26 +795,17 @@
       <div class="terminal-title">aisec-forum-26 — bash</div>
     </div>
     <div class="terminal-body">
-      <div class="term-line"><span class="prompt-sym">$</span><span class="cmd">cat</span> <span class="str">event.json</span></div>
-      <div class="term-line"><span class="output">{</span></div>
-      <div class="term-line">&nbsp;&nbsp;<span class="key">"name"</span>: <span class="str">"DC AI Security Forum"</span>,</div>
-      <div class="term-line">&nbsp;&nbsp;<span class="key">"edition"</span>: <span class="str">"3rd Annual"</span>,</div>
-      <div class="term-line">&nbsp;&nbsp;<span class="key">"date"</span>: <span class="str">"2026-06-18"</span>,</div>
-      <div class="term-line">&nbsp;&nbsp;<span class="key">"venue"</span>: <span class="str">"Conrad Washington, DC"</span>,</div>
-      <div class="term-line">&nbsp;&nbsp;<span class="key">"format"</span>: <span class="str">"invite-only"</span>,</div>
-      <div class="term-line">&nbsp;&nbsp;<span class="key">"focus"</span>: [</div>
-      <div class="term-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"policy"</span>, <span class="str">"national-security"</span>, <span class="str">"engineering"</span></div>
-      <div class="term-line">&nbsp;&nbsp;]</div>
-      <div class="term-line"><span class="output">}</span></div>
+      <div class="term-line"><span class="prompt-sym">$</span><span class="cmd">./aisec-forum</span> <span class="flag">--info</span></div>
       <div class="term-spacer"></div>
-      <div class="term-line"><span class="prompt-sym">$</span><span class="cmd">./check-eligibility</span> <span class="flag">--role</span> <span class="str">"researcher"</span></div>
-      <div class="term-line"><span class="output ok">✓ eligible — submit application to attend</span></div>
+      <div class="term-line"><span class="key">name&nbsp;&nbsp;&nbsp;&nbsp;</span> DC AI Security Forum</div>
+      <div class="term-line"><span class="key">edition&nbsp;</span> 3rd Annual</div>
+      <div class="term-line"><span class="key">date&nbsp;&nbsp;&nbsp;&nbsp;</span> June 18, 2026</div>
+      <div class="term-line"><span class="key">venue&nbsp;&nbsp;&nbsp;</span> Conrad Washington, DC</div>
+      <div class="term-line"><span class="key">format&nbsp;&nbsp;</span> invite-only</div>
       <div class="term-spacer"></div>
-      <div class="term-line"><span class="comment"># past participants include:</span></div>
-      <div class="term-line"><span class="output dim">NSA · CISA · Anthropic · Google · Palisade</span></div>
-      <div class="term-line"><span class="output dim">RAND · OpenAI · Wiz · DoD · CrowdStrike</span></div>
+      <div class="term-line"><span class="output ok">✓ applications open — space is limited</span></div>
       <div class="term-spacer"></div>
-      <div class="term-line" id="term-prompt-line"><span class="prompt-sym">$</span><span id="term-typewriter"></span><span class="term-cursor"></span></div>
+      <div class="term-line"><span class="prompt-sym">$</span><span class="term-cursor"></span></div>
     </div>
     <div class="terminal-meta">
       <div class="meta-grid">
@@ -895,113 +888,123 @@
   </div>
 </div>
 
-<div class="section-two-col" id="about">
-  <div class="section-sidebar">
-    <div class="s-label"><span class="sl-r">/</span><span class="sl-b">/</span> About</div>
-    <div class="s-num">01</div>
+<!-- TABBED INFO SECTION -->
+<div class="info-section" id="about">
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="about">About</button>
+    <button class="tab-btn" data-tab="focus">Focus '26</button>
+    <button class="tab-btn" data-tab="who" id="who">Who Attends</button>
   </div>
-  <div class="section-main">
-    <h2 class="big">150 participants.<br>Three workshops.<br>One day.</h2>
-    <p class="body">Last year, we convened ~150 participants from leading AI companies (Anthropic, DeepMind, Meta, OpenAI, NVIDIA), key U.S. government agencies (DHS, Commerce, State), and research institutions. Speakers included Members of Congress, senior agency officials, and experts from industry and academia. The 2025 program featured main-stage discussions and three workshops on securing model weights, protecting AI hardware and compute infrastructure, and strengthening public–private partnerships.</p>
-    <div class="topics-header">
-      <span class="sl-r">/</span><span class="sl-b">/</span> <span class="topics-label">DC '26 focus areas</span>
-    </div>
-    <div class="who-grid">
-      <div class="who-item" data-n="→">Securing hardware and compute</div>
-      <div class="who-item" data-n="→">Safeguarding model weights and IP</div>
-      <div class="who-item" data-n="→">Strengthening cyber capabilities with AI</div>
-      <div class="who-item" data-n="→">Improving threat intelligence sharing</div>
-      <div class="who-item" data-n="→">Advancing public–private collaboration</div>
-      <div class="who-item who-item--goal" data-n="⌾">Identify practical, implementable policies that enhance resilience while balancing innovation and risk.</div>
-    </div>
-  </div>
-</div>
 
-<div class="section-two-col" id="who">
-  <div class="section-sidebar">
-    <div class="s-label"><span class="sl-r">/</span><span class="sl-b">/</span> Who attends</div>
-    <div class="s-num">02</div>
+  <!-- About -->
+  <div class="tab-panel active" id="tab-about">
+    <div class="stat-row">
+      <div>
+        <div class="stat-num">~150</div>
+        <div class="stat-label">Participants</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Workshops</div>
+      </div>
+      <div>
+        <div class="stat-num">1</div>
+        <div class="stat-label">Day</div>
+      </div>
+    </div>
+    <p class="body">Last year, we convened ~150 participants from leading AI companies (Anthropic, DeepMind, Meta, OpenAI, NVIDIA), key U.S. government agencies (DHS, Commerce, State), and research institutions. Speakers included Members of Congress, senior agency officials, and experts from industry and academia.</p>
+    <p class="body">The 2025 program featured main-stage discussions and three workshops on securing model weights, protecting AI hardware and compute infrastructure, and strengthening public–private partnerships.</p>
   </div>
-  <div class="section-main">
-    <h2 class="big">Security engineers, policymakers, and national security professionals</h2>
-    <p class="body" style="margin-bottom: 20px;">The forum is designed for participants actively engaged in securing AI systems and infrastructure. Past attendees have included Members of Congress, congressional and senior agency staff, and experts from industry and academia.</p>
+
+  <!-- Focus '26 -->
+  <div class="tab-panel" id="tab-focus">
+    <div class="focus-list">
+      <div class="focus-item">
+        <div class="focus-header">Securing hardware and compute <span class="focus-toggle">+</span></div>
+        <div class="focus-body">Protecting the physical and cloud infrastructure underlying AI training and deployment from adversarial access and supply chain risk.</div>
+      </div>
+      <div class="focus-item">
+        <div class="focus-header">Safeguarding model weights and IP <span class="focus-toggle">+</span></div>
+        <div class="focus-body">Preventing theft, unauthorized access, and leakage of proprietary model weights and training data.</div>
+      </div>
+      <div class="focus-item">
+        <div class="focus-header">Strengthening cyber capabilities with AI <span class="focus-toggle">+</span></div>
+        <div class="focus-body">Exploring how AI can enhance — and complicate — offensive and defensive cyber operations across public and private sectors.</div>
+      </div>
+      <div class="focus-item">
+        <div class="focus-header">Improving threat intelligence sharing <span class="focus-toggle">+</span></div>
+        <div class="focus-body">Building frameworks for timely, trusted exchange of AI-specific threat data between government and industry.</div>
+      </div>
+      <div class="focus-item">
+        <div class="focus-header">Advancing public–private collaboration <span class="focus-toggle">+</span></div>
+        <div class="focus-body">Designing structures that enable coordinated action on AI security across sector boundaries, with a focus on practical, implementable policy.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Who Attends -->
+  <div class="tab-panel" id="tab-who">
+    <p class="body">The forum is designed for participants actively engaged in securing AI systems and infrastructure, including security engineers and researchers, policymakers, and national security professionals. Past attendees have included Members of Congress, congressional and senior agency staff, and experts from industry and academia.</p>
     <p class="body">We are particularly interested in individuals working in:</p>
-    <div class="who-grid" style="margin-top: 16px;">
-      <div class="who-item" data-n="→">Cybersecurity</div>
-      <div class="who-item" data-n="→">Critical infrastructure protection</div>
-      <div class="who-item" data-n="→">National security &amp; defense</div>
-      <div class="who-item" data-n="→">Diplomacy &amp; emerging tech policy</div>
-      <div class="who-item" data-n="→">Advanced AI risks</div>
-      <div class="who-item" data-n="→">Biosecurity &amp; nuclear security</div>
+    <div class="field-tags">
+      <span class="field-tag">Cybersecurity</span>
+      <span class="field-tag">Critical infrastructure</span>
+      <span class="field-tag">National security &amp; defense</span>
+      <span class="field-tag">Diplomacy</span>
+      <span class="field-tag">Emerging technology policy</span>
+      <span class="field-tag">Advanced AI risks</span>
+      <span class="field-tag">Biosecurity</span>
+      <span class="field-tag">Tech–military integration</span>
+      <span class="field-tag">Nuclear security</span>
     </div>
   </div>
 </div>
 
-<div class="section-two-col" id="past">
-  <div class="section-sidebar">
-    <div class="s-label"><span class="sl-r">/</span><span class="sl-b">/</span> Past participants</div>
-    <div class="s-num">03</div>
+<!-- ORG MARQUEE -->
+<div class="org-marquee-section" id="past">
+  <div class="marquee-label"><span class="sl-r">/</span><span class="sl-b">/</span> Past participants</div>
+  <div class="marquee-row">
+    <div class="marquee-inner">
+      <span class="marquee-name">NSA</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">CISA</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Anthropic</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Google DeepMind</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">OpenAI</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Meta</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">NVIDIA</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Palisade Research</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">RAND</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">NSA</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">CISA</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Anthropic</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Google DeepMind</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">OpenAI</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Meta</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">NVIDIA</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Palisade Research</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">RAND</span><span class="marquee-sep">·</span>
+    </div>
   </div>
-  <div class="section-main">
-    <h2 class="big">Organizations represented</h2>
-    <div class="org-grid">
-      <a href="https://www.nsa.gov" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=nsa.gov&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">NSA</span>
-      </a>
-      <a href="https://www.cisa.gov" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=cisa.gov&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">CISA</span>
-      </a>
-      <a href="https://anthropic.com" class="org-cell">
-        <img src="https://cdn.simpleicons.org/anthropic" class="org-logo" alt="" />
-        <span class="org-name">Anthropic</span>
-      </a>
-      <a href="https://google.com" class="org-cell">
-        <img src="https://cdn.simpleicons.org/google" class="org-logo" alt="" />
-        <span class="org-name">Google</span>
-      </a>
-      <a href="https://palisaderesearch.org" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=palisaderesearch.org&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">Palisade</span>
-      </a>
-      <a href="https://www.rand.org" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=rand.org&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">RAND</span>
-      </a>
-      <a href="https://openai.com" class="org-cell">
-        <img src="https://cdn.simpleicons.org/openai" class="org-logo" alt="" />
-        <span class="org-name">OpenAI</span>
-      </a>
-      <a href="https://wiz.io" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=wiz.io&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">Wiz</span>
-      </a>
-      <a href="https://meta.com" class="org-cell">
-        <img src="https://cdn.simpleicons.org/meta" class="org-logo" alt="" />
-        <span class="org-name">Meta</span>
-      </a>
-      <a href="https://www.defense.gov" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=defense.gov&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">DoD</span>
-      </a>
-      <a href="https://crowdstrike.com" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=crowdstrike.com&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">CrowdStrike</span>
-      </a>
-      <a href="https://nvidia.com" class="org-cell">
-        <img src="https://cdn.simpleicons.org/nvidia" class="org-logo" alt="" />
-        <span class="org-name">NVIDIA</span>
-      </a>
-      <a href="https://paloaltonetworks.com" class="org-cell">
-        <img src="https://cdn.simpleicons.org/paloaltonetworks" class="org-logo" alt="" />
-        <span class="org-name">Palo Alto</span>
-      </a>
-      <a href="https://trailofbits.com" class="org-cell">
-        <img src="https://www.google.com/s2/favicons?domain=trailofbits.com&sz=128" class="org-logo org-favicon" alt="" />
-        <span class="org-name">Trail of Bits</span>
-      </a>
-      <div class="org-cell org-more" style="grid-column: span 2;">+ more</div>
+  <div class="marquee-row rev">
+    <div class="marquee-inner">
+      <span class="marquee-name">Wiz</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Department of Defense</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">CrowdStrike</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Palo Alto Networks</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Trail of Bits</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">DHS</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">State Department</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">24/30</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Commerce</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Wiz</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Department of Defense</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">CrowdStrike</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Palo Alto Networks</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Trail of Bits</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">DHS</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">State Department</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">24/30</span><span class="marquee-sep">·</span>
+      <span class="marquee-name">Commerce</span><span class="marquee-sep">·</span>
     </div>
   </div>
 </div>
@@ -1021,6 +1024,29 @@
   <div class="fl"><span class="logo-r">~/</span>aisecurity.forum — A Hack Club Project</div>
   <div class="fr">dc26@aisecurity.forum &nbsp;|&nbsp; EIN 81-2908499</div>
 </footer>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  });
+});
+
+// Accordion
+document.querySelectorAll('.focus-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const item = header.closest('.focus-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.focus-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
 
 <script>
 (function () {
